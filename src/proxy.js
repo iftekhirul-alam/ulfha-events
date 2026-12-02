@@ -14,5 +14,11 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/protected", "/protected/:path*"],
+  matcher: [
+    "/protected",
+    "/protected/:path*",
+    "/events/create",
+    "/events/manage",
+    "/events/joined",
+  ],
 };
