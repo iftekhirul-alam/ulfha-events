@@ -52,3 +52,25 @@ export async function fetchUpcomingEvents({ category = "All", search = "", limit
     return { events: [], error: true };
   }
 }
+
+export async function fetchEventById(id) {
+  try {
+    const res = await fetch(`${getApiUrl()}/api/events/${encodeURIComponent(id)}`, {
+      cache: "no-store",
+    });
+    if (res.status === 404 || res.status === 400) {
+      return { event: null, notFound: true, error: false };
+    }
+    if (!res.ok) {
+      return { event: null, notFound: false, error: true };
+    }
+    const data = await res.json();
+    return {
+      event: data?.event || null,
+      notFound: !data?.event,
+      error: false,
+    };
+  } catch {
+    return { event: null, notFound: false, error: true };
+  }
+}
