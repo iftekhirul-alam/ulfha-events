@@ -10,7 +10,7 @@
 - **Social Development & Community Showcase:** Hero banner, application feature highlights, static community-service gallery, and newsletter subscription section on the home page.
 - **Dynamic Recent Upcoming Events:** Automatically fetches the 6 nearest upcoming events from MongoDB using `.limit(6)` sorted by event date.
 - **Browse, Search & Filter Events:** Public Upcoming Events page with live keyword search and category filters (`Cleanup`, `Plantation`, `Donation`, `Education`, `Healthcare`, `Community`, `General`), hiding past events automatically.
-- **Authentication & Route Protection:** Email/password login and registration (with uppercase, lowercase, and minimum 6-character password validation), Google OAuth login, toast notifications, and Next.js Proxy session protection across private routes.
+- **Authentication & Route Protection:** Better Auth email/password login & registration (with uppercase, lowercase, and minimum 6-character password validation), Google social login stored in MongoDB, toast notifications, and Next.js Proxy session protection across private routes.
 - **Full Event Lifecycle (Protected):** Authenticated users can create future-dated events, join or leave events on the Event Details page, track joined events sorted by date, and update or delete their own events on Manage Events.
 - **Light / Dark Theme & Profile Management:** System-wide Light/Dark theme toggle persisted in `localStorage`, loading skeletons, and a Profile page to update your display name and profile picture.
 

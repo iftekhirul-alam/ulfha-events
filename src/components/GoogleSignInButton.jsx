@@ -54,3 +54,4 @@ export default function GoogleSignInButton({ disabled = false }) {
     </button>
   );
 }
+
