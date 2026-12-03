@@ -2,9 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import HeroBanner from "@/components/home/HeroBanner";
 import FeaturesSection from "@/components/home/FeaturesSection";
-import RecentUpcomingEvents, {
-  EventsGridSkeleton,
-} from "@/components/home/RecentUpcomingEvents";
+import RecentUpcomingEvents from "@/components/home/RecentUpcomingEvents";
+import EventsGridSkeleton from "@/components/events/EventsGridSkeleton";
 import GallerySection from "@/components/home/GallerySection";
 import NewsletterSection from "@/components/home/NewsletterSection";
 

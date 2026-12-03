@@ -5,16 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import toast from "react-hot-toast";
 import { authClient } from "@/app/lib/auth-client";
-
-const EVENT_CATEGORIES = [
-  "Cleanup",
-  "Plantation",
-  "Donation",
-  "Education",
-  "Healthcare",
-  "Community",
-  "General",
-];
+import { EVENT_CATEGORIES, getApiUrl } from "@/app/lib/events";
 
 function getTodayInputDate() {
   const now = new Date();
@@ -102,8 +93,7 @@ export default function CreateEventForm() {
         return;
       }
 
-      const apiUrl =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const apiUrl = getApiUrl();
       const response = await fetch(`${apiUrl}/api/events`, {
         method: "POST",
         headers: {
