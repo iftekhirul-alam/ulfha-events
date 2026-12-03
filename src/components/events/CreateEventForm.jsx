@@ -6,14 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import toast from "react-hot-toast";
 import { authClient } from "@/app/lib/auth-client";
 import { EVENT_CATEGORIES, getApiUrl } from "@/app/lib/events";
-
-function getTodayInputDate() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+import { getTomorrowInputDate, isValidHttpUrl } from "@/app/lib/validation";
 
 const emptySubscribe = () => () => {};
 
@@ -23,7 +16,7 @@ export default function CreateEventForm() {
 
   const minDate = useSyncExternalStore(
     emptySubscribe,
-    getTodayInputDate,
+    getTomorrowInputDate,
     () => ""
   );
   const [title, setTitle] = useState("");
@@ -60,8 +53,16 @@ export default function CreateEventForm() {
       return;
     }
 
-    if (minDate && date < minDate) {
-      const msg = "Please choose today or a future date for the event.";
+    const tomorrowDate = getTomorrowInputDate();
+    if (date < tomorrowDate) {
+      const msg = "Event date must be in the future.";
+      setErrorMsg(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (!isValidHttpUrl(trimmedImage)) {
+      const msg = "Please enter a valid thumbnail URL starting with http:// or https://.";
       setErrorMsg(msg);
       toast.error(msg);
       return;
@@ -124,7 +125,7 @@ export default function CreateEventForm() {
       }
 
       toast.success("Event created successfully!");
-      router.push("/");
+      router.push("/events");
       router.refresh();
     } catch (err) {
       const msg = err?.message || "Could not connect to the event server.";

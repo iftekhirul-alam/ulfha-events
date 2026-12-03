@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { authClient } from "@/app/lib/auth-client";
+import { isValidEmail } from "@/app/lib/validation";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 
 export default function LoginForm() {
@@ -22,6 +23,13 @@ export default function LoginForm() {
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !password) {
       const msg = "Please enter both email and password.";
+      setErrorMsg(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (!isValidEmail(trimmedEmail)) {
+      const msg = "Please enter a valid email address.";
       setErrorMsg(msg);
       toast.error(msg);
       return;

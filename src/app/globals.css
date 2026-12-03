@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #092c5c;
@@ -7,6 +9,11 @@
   --brand-blue: #1688d4;
   --brand-amber: #f5a000;
   --brand-white: #ffffff;
+}
+
+.dark {
+  --background: #061529;
+  --foreground: #f1f5f9;
 }
 
 @theme inline {
@@ -24,4 +31,66 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Global Dark Theme Support for Ulfah Events */
+.dark .bg-white {
+  background-color: #0b2242;
+}
+
+.dark .bg-white\/95 {
+  background-color: rgba(11, 34, 66, 0.95);
+}
+
+.dark .bg-slate-50 {
+  background-color: #061529;
+}
+
+.dark .bg-slate-100 {
+  background-color: #102b52;
+}
+
+.dark .bg-slate-200 {
+  background-color: #193866;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/90,
+.dark .border-slate-300 {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.dark .text-\[\#092C5C\] {
+  color: #f1f5f9;
+}
+
+.dark .bg-\[\#F5A000\].text-\[\#092C5C\],
+.dark .bg-\[\#F5A000\] .text-\[\#092C5C\] {
+  color: #092c5c;
+}
+
+.dark .text-\[\#092C5C\]\/80 {
+  color: rgba(241, 245, 249, 0.85);
+}
+
+.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+.dark .shadow-slate-200\/60 {
+  --tw-shadow-color: rgba(2, 6, 23, 0.65);
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #071933;
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.3);
 }

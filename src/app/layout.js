@@ -18,18 +18,28 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "Ulfah Events | Bringing People Together",
   description:
-    "Ulfah Events — Discover upcoming events, host and manage your own gatherings, and connect with your community.",
+    "Ulfah Events — Discover upcoming social-service events, host and manage your own initiatives, and connect with your community.",
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('ulfah-theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#092C5C]">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-white text-[#092C5C] transition-colors dark:bg-[#061529] dark:text-slate-100">
         <ToastProvider />
-        <Suspense fallback={<div className="h-[68px] border-b border-slate-200 bg-white" />}>
+        <Suspense
+          fallback={
+            <div className="h-[68px] border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0b2242]" />
+          }
+        >
           <Navbar />
         </Suspense>
         <main className="flex-1">{children}</main>

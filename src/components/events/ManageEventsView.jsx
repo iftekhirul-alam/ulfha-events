@@ -11,6 +11,7 @@ import {
   formatEventDate,
   getApiUrl,
 } from "@/app/lib/events";
+import { getTomorrowInputDate, isValidHttpUrl } from "@/app/lib/validation";
 
 function toInputDate(dateValue) {
   const parsed = new Date(dateValue);
@@ -130,6 +131,18 @@ export default function ManageEventsView() {
       !editForm.date
     ) {
       toast.error("Please fill in all required fields.");
+      return;
+    }
+
+    if (editForm.date < getTomorrowInputDate()) {
+      toast.error("Event date must be in the future.");
+      return;
+    }
+
+    if (!isValidHttpUrl(editForm.imageUrl)) {
+      toast.error(
+        "Please enter a valid thumbnail URL starting with http:// or https://."
+      );
       return;
     }
 

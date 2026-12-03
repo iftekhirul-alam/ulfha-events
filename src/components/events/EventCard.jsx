@@ -72,7 +72,7 @@ export default function EventCard({ event }) {
           )}
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
           <span className="text-xs font-semibold text-[#092C5C]">
             {Number(event.price) > 0 ? `$${event.price}` : "Free Entry"}
           </span>
@@ -80,7 +80,7 @@ export default function EventCard({ event }) {
             href={`/events/${event._id}`}
             className="rounded-full bg-[#092C5C] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1688D4]"
           >
-            View Details
+            View Event
           </Link>
         </div>
       </div>

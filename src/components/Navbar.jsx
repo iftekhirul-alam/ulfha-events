@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/app/lib/auth-client";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const PROTECTED_LINKS = [
+  { href: "/profile", label: "My Profile" },
   { href: "/events/create", label: "Create Event" },
   { href: "/events/manage", label: "Manage Events" },
   { href: "/events/joined", label: "Joined Events" },
@@ -118,7 +120,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links & Auth Controls */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-5 md:flex">
           <Link
             href="/events"
             className={`text-sm font-semibold transition-colors ${
@@ -129,6 +131,8 @@ export default function Navbar() {
           >
             Upcoming Events
           </Link>
+
+          <ThemeToggle />
 
           {isPending ? (
             <div className="h-9 w-24 animate-pulse rounded-full bg-slate-200" />
@@ -226,33 +230,36 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() =>
-            setOpenMenuKey((prev) => (prev === mobileKey ? null : mobileKey))
-          }
-          aria-expanded={mobileMenuOpen}
-          aria-label="Toggle navigation menu"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-[#092C5C] hover:bg-slate-100 md:hidden"
-        >
-          <svg
-            className="h-6 w-6"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() =>
+              setOpenMenuKey((prev) => (prev === mobileKey ? null : mobileKey))
+            }
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle navigation menu"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-[#092C5C] hover:bg-slate-100"
           >
-            {mobileMenuOpen ? (
-              <path d="M18 6 6 18M6 6l12 12" />
-            ) : (
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
+            <svg
+              className="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {mobileMenuOpen ? (
+                <path d="M18 6 6 18M6 6l12 12" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Navigation Drawer */}

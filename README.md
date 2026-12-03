@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Ulfah Events — Bringing People Together
 
-## Getting Started
+**Ulfah Events** is a community-driven Social Development Events Platform where people can discover, create, join, and manage local social-service and community initiatives.
 
-First, run the development server:
+- **Live Site URL:** `https://ulfha-events.vercel.app` *(replace with your deployed URL once hosted)*
+- **Server Repository:** `ulfha-events-server` (Express.js + MongoDB + JWT verification)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Social Development & Community Showcase:** Hero banner, application feature highlights, static community-service gallery, and newsletter subscription section on the home page.
+- **Dynamic Recent Upcoming Events:** Automatically fetches the 6 nearest upcoming events from MongoDB using `.limit(6)` sorted by event date.
+- **Browse, Search & Filter Events:** Public Upcoming Events page with live keyword search and category filters (`Cleanup`, `Plantation`, `Donation`, `Education`, `Healthcare`, `Community`, `General`), hiding past events automatically.
+- **Authentication & Route Protection:** Email/password login and registration (with uppercase, lowercase, and minimum 6-character password validation), Google OAuth login, toast notifications, and Next.js Proxy session protection across private routes.
+- **Full Event Lifecycle (Protected):** Authenticated users can create future-dated events, join or leave events on the Event Details page, track joined events sorted by date, and update or delete their own events on Manage Events.
+- **Light / Dark Theme & Profile Management:** System-wide Light/Dark theme toggle persisted in `localStorage`, loading skeletons, and a Profile page to update your display name and profile picture.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Client:** Next.js 16 (App Router), React 19, Tailwind CSS v4, Better Auth (`jwtClient` + `cookieCache`), `react-hot-toast`
+- **Server:** Node.js, Express 5, MongoDB & Mongoose, `jose` (JWKS JWT verification)
 
-## Learn More
+## Running Locally
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Start `ulfha-events-server`:
+   ```bash
+   npm run dev
+   ```
+2. Start `ulfha-events`:
+   ```bash
+   npm run dev
+   ```
+3. Open `http://localhost:3000`.

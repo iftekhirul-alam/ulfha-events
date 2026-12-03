@@ -249,7 +249,7 @@ export default function JoinedEventsView() {
                     )}
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                     <Link
                       href={`/events/${eventItem._id}`}
                       className="rounded-full bg-[#092C5C] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1688D4]"

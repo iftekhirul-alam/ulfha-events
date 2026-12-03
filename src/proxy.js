@@ -20,5 +20,6 @@ export const config = {
     "/events/create",
     "/events/manage",
     "/events/joined",
+    "/profile",
   ],
 };
