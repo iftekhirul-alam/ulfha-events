@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function CreateEventPage() {
   return (
-    <section className="bg-gradient-to-b from-slate-50 to-white px-4 py-12 sm:px-6 lg:px-8">
+    <section className="bg-gradient-to-b from-slate-50 to-white px-4 py-12 dark:from-[#061529] dark:to-[#0b2242] sm:px-6 lg:px-8">
       <CreateEventForm />
     </section>
   );

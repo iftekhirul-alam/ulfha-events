@@ -2,8 +2,8 @@
 
 **Ulfah Events** is a community-driven Social Development Events Platform where people can discover, create, join, and manage local social-service and community initiatives.
 
-- **Live Site URL:** `https://ulfha-events.vercel.app` *(replace with your deployed URL once hosted)*
-- **Server Repository:** `ulfha-events-server` (Express.js + MongoDB + JWT verification)
+- **Live Site URL:** `https://ulfha-events.vercel.app` *(replace with your deployed client URL once hosted)*
+- **Server API URL:** `https://ulfha-events-server.vercel.app` (`ulfha-events-server`, Express.js + MongoDB + JWT verification)
 
 ## Key Features
 

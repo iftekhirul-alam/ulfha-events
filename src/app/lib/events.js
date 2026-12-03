@@ -9,7 +9,10 @@ export const EVENT_CATEGORIES = [
 ];
 
 export function getApiUrl() {
-  return process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  return (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(
+    /\/+$/,
+    ""
+  );
 }
 
 export function formatEventDate(dateValue) {
