@@ -16,10 +16,7 @@ export default function GoogleSignInButton({ disabled = false }) {
       });
 
       if (error) {
-        toast.error(
-          error.message ||
-            "Google login is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env."
-        );
+        toast.error(error.message || "Failed to sign in with Google.");
       }
     } catch (err) {
       toast.error(err?.message || "Failed to start Google sign-in.");

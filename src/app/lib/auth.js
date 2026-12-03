@@ -4,36 +4,20 @@ import { jwt } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
 import { client, db } from "./db";
 
-const googleClientId = process.env.GOOGLE_CLIENT_ID;
-const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
-
-const trustedOrigins = [
-  "http://localhost:3000",
-  process.env.BETTER_AUTH_URL,
-  process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
-  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
-]
-  .filter(Boolean)
-  .map((origin) => origin.replace(/\/+$/, ""));
-
 export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL,
   database: mongodbAdapter(db, { client }),
-  trustedOrigins,
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
     requireEmailVerification: false,
   },
-  ...(googleClientId && googleClientSecret
-    ? {
-        socialProviders: {
-          google: {
-            clientId: googleClientId,
-            clientSecret: googleClientSecret,
-          },
-        },
-      }
-    : {}),
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    },
+  },
   session: {
     cookieCache: {
       enabled: true,
