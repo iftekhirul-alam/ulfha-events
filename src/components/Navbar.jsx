@@ -194,6 +194,7 @@ export default function Navbar() {
                           <Link
                             key={item.href}
                             href={item.href}
+                            prefetch={false}
                             role="menuitem"
                             onClick={() => setOpenMenuKey(null)}
                             className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
@@ -308,6 +309,7 @@ export default function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={false}
                     onClick={() => setOpenMenuKey(null)}
                     className={`rounded-xl px-3 py-2 text-sm font-medium ${
                       pathname === item.href

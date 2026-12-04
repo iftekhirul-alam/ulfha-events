@@ -82,6 +82,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className="text-slate-200/80 transition-colors hover:text-[#1688D4]"
                   >
                     {link.label}

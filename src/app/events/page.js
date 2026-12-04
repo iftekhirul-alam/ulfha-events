@@ -36,6 +36,7 @@ export default function UpcomingEventsPage() {
 
           <Link
             href="/events/create"
+            prefetch={false}
             className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#092C5C] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1688D4] dark:bg-[#1688D4] dark:hover:bg-[#38BDF8] dark:hover:text-slate-950"
           >
             + Create Event

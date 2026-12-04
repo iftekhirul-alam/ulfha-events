@@ -302,6 +302,7 @@ export default function ManageEventsView() {
 
           <Link
             href="/events/create"
+            prefetch={false}
             className="rounded-full bg-[#092C5C] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1688D4]"
           >
             + Create Event
@@ -349,6 +350,7 @@ export default function ManageEventsView() {
           </p>
           <Link
             href="/events/create"
+            prefetch={false}
             className="mt-6 inline-block rounded-full bg-[#092C5C] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1688D4]"
           >
             Create Your First Event

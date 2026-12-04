@@ -91,6 +91,7 @@ export default function EventDetailsView({ initialEvent }) {
         {isOwner && (
           <Link
             href="/events/manage"
+            prefetch={false}
             className="rounded-full border border-[#1688D4] bg-[#1688D4]/10 px-4 py-1.5 text-xs font-semibold text-[#092C5C] transition hover:bg-[#1688D4] hover:text-white"
           >
             Manage Your Events
@@ -247,6 +248,7 @@ export default function EventDetailsView({ initialEvent }) {
                 {hasJoined && (
                   <Link
                     href="/events/joined"
+                    prefetch={false}
                     className="block w-full rounded-full border border-[#F5A000] bg-[#F5A000]/15 px-6 py-2.5 text-center text-xs font-semibold text-[#092C5C] transition hover:bg-[#F5A000]/30"
                   >
                     View My Joined Events

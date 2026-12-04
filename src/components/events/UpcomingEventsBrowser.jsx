@@ -188,6 +188,7 @@ export default function UpcomingEventsBrowser({ initialEvents, initialError }) {
             )}
             <Link
               href="/events/create"
+              prefetch={false}
               className="rounded-full bg-[#092C5C] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1688D4]"
             >
               Create Event

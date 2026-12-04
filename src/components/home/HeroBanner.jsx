@@ -60,6 +60,7 @@ export default function HeroBanner() {
             </Link>
             <Link
               href="/events/create"
+              prefetch={false}
               className="rounded-full border-2 border-[#F5A000] bg-white px-7 py-3.5 text-sm font-semibold text-[#092C5C] transition hover:bg-[#F5A000] hover:text-[#092C5C] dark:bg-transparent dark:text-white dark:hover:bg-[#F5A000] dark:hover:text-slate-950"
             >
               Host an Initiative
